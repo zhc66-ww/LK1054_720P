@@ -1,0 +1,2 @@
+lk1054_cam
+-DCATKIN_DEVEL_PREFIX=/home/zhc/LK1054_720P/devel -DCMAKE_INSTALL_PREFIX=/home/zhc/LK1054_720P/install -G Unix Makefiles

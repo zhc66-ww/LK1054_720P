@@ -1,0 +1,8 @@
+prefix=/home/zhc/LK1054_720P/install
+
+Name: lk1054_cam
+Description: Description of lk1054_cam
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 
