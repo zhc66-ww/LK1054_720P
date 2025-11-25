@@ -10,24 +10,35 @@ int main(int argc, char** argv)
 
     ros::Publisher pub = nh.advertise<sensor_msgs::Image>("lk1054/image_raw", 10);
 
-    cv::VideoCapture cap("/dev/video2", cv::CAP_V4L2);
+    // 使用永久不变的摄像头路径
+    std::string device = "/dev/v4l/by-id/usb-LRCP_720P_LRCP_720P_LRCP_720P-video-index0";
+
+    cv::VideoCapture cap(device, cv::CAP_V4L2);
     if(!cap.isOpened()){
-        ROS_ERROR("无法打开摄像头");
+        ROS_ERROR("无法打开设备：%s", device.c_str());
         return -1;
     }
 
+    cap.set(cv::CAP_PROP_FOURCC, cv::VideoWriter::fourcc('M','J','P','G'));
+    cap.set(cv::CAP_PROP_FRAME_WIDTH, 1280);
+    cap.set(cv::CAP_PROP_FRAME_HEIGHT, 720);
+    cap.set(cv::CAP_PROP_FPS, 30);
+
     cv::Mat frame;
     ros::Rate rate(30);
+
     while(ros::ok()){
         cap >> frame;
         if(frame.empty()) continue;
 
-        pub.publish(cv_bridge::CvImage(std_msgs::Header(), "bgr8", frame).toImageMsg());
+        std_msgs::Header header;
+        header.stamp = ros::Time::now();
+
+        pub.publish(cv_bridge::CvImage(header, "bgr8", frame).toImageMsg());
 
         ros::spinOnce();
         rate.sleep();
     }
 
-    cap.release();
     return 0;
 }
