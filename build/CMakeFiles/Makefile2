@@ -138,6 +138,7 @@ gtest/googletest/clean: gtest/googletest/CMakeFiles/gtest.dir/clean
 # Recursive "all" directory target.
 lk1054_cam/all: lk1054_cam/CMakeFiles/lk1054_camera.dir/all
 lk1054_cam/all: lk1054_cam/CMakeFiles/lk1054_subscriber.dir/all
+lk1054_cam/all: lk1054_cam/CMakeFiles/lk1054_camera_check.dir/all
 
 .PHONY : lk1054_cam/all
 
@@ -173,6 +174,7 @@ lk1054_cam/clean: lk1054_cam/CMakeFiles/rosgraph_msgs_generate_messages_eus.dir/
 lk1054_cam/clean: lk1054_cam/CMakeFiles/rosgraph_msgs_generate_messages_lisp.dir/clean
 lk1054_cam/clean: lk1054_cam/CMakeFiles/rosgraph_msgs_generate_messages_nodejs.dir/clean
 lk1054_cam/clean: lk1054_cam/CMakeFiles/lk1054_subscriber.dir/clean
+lk1054_cam/clean: lk1054_cam/CMakeFiles/lk1054_camera_check.dir/clean
 lk1054_cam/clean: lk1054_cam/CMakeFiles/rosgraph_msgs_generate_messages_cpp.dir/clean
 
 .PHONY : lk1054_cam/clean
@@ -1103,7 +1105,7 @@ lk1054_cam/CMakeFiles/rosgraph_msgs_generate_messages_nodejs.dir/clean:
 lk1054_cam/CMakeFiles/lk1054_subscriber.dir/all:
 	$(MAKE) -f lk1054_cam/CMakeFiles/lk1054_subscriber.dir/build.make lk1054_cam/CMakeFiles/lk1054_subscriber.dir/depend
 	$(MAKE) -f lk1054_cam/CMakeFiles/lk1054_subscriber.dir/build.make lk1054_cam/CMakeFiles/lk1054_subscriber.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/zhc/LK1054_720P/build/CMakeFiles --progress-num=11,12 "Built target lk1054_subscriber"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/zhc/LK1054_720P/build/CMakeFiles --progress-num=13,14 "Built target lk1054_subscriber"
 .PHONY : lk1054_cam/CMakeFiles/lk1054_subscriber.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1122,6 +1124,33 @@ lk1054_subscriber: lk1054_cam/CMakeFiles/lk1054_subscriber.dir/rule
 lk1054_cam/CMakeFiles/lk1054_subscriber.dir/clean:
 	$(MAKE) -f lk1054_cam/CMakeFiles/lk1054_subscriber.dir/build.make lk1054_cam/CMakeFiles/lk1054_subscriber.dir/clean
 .PHONY : lk1054_cam/CMakeFiles/lk1054_subscriber.dir/clean
+
+#=============================================================================
+# Target rules for target lk1054_cam/CMakeFiles/lk1054_camera_check.dir
+
+# All Build rule for target.
+lk1054_cam/CMakeFiles/lk1054_camera_check.dir/all:
+	$(MAKE) -f lk1054_cam/CMakeFiles/lk1054_camera_check.dir/build.make lk1054_cam/CMakeFiles/lk1054_camera_check.dir/depend
+	$(MAKE) -f lk1054_cam/CMakeFiles/lk1054_camera_check.dir/build.make lk1054_cam/CMakeFiles/lk1054_camera_check.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/zhc/LK1054_720P/build/CMakeFiles --progress-num=11,12 "Built target lk1054_camera_check"
+.PHONY : lk1054_cam/CMakeFiles/lk1054_camera_check.dir/all
+
+# Build rule for subdir invocation for target.
+lk1054_cam/CMakeFiles/lk1054_camera_check.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/zhc/LK1054_720P/build/CMakeFiles 2
+	$(MAKE) -f CMakeFiles/Makefile2 lk1054_cam/CMakeFiles/lk1054_camera_check.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/zhc/LK1054_720P/build/CMakeFiles 0
+.PHONY : lk1054_cam/CMakeFiles/lk1054_camera_check.dir/rule
+
+# Convenience name for target.
+lk1054_camera_check: lk1054_cam/CMakeFiles/lk1054_camera_check.dir/rule
+
+.PHONY : lk1054_camera_check
+
+# clean rule for target.
+lk1054_cam/CMakeFiles/lk1054_camera_check.dir/clean:
+	$(MAKE) -f lk1054_cam/CMakeFiles/lk1054_camera_check.dir/build.make lk1054_cam/CMakeFiles/lk1054_camera_check.dir/clean
+.PHONY : lk1054_cam/CMakeFiles/lk1054_camera_check.dir/clean
 
 #=============================================================================
 # Target rules for target lk1054_cam/CMakeFiles/rosgraph_msgs_generate_messages_cpp.dir

@@ -623,6 +623,19 @@ lk1054_subscriber/fast:
 .PHONY : lk1054_subscriber/fast
 
 #=============================================================================
+# Target rules for targets named lk1054_camera_check
+
+# Build rule for target.
+lk1054_camera_check: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 lk1054_camera_check
+.PHONY : lk1054_camera_check
+
+# fast build rule for target.
+lk1054_camera_check/fast:
+	$(MAKE) -f lk1054_cam/CMakeFiles/lk1054_camera_check.dir/build.make lk1054_cam/CMakeFiles/lk1054_camera_check.dir/build
+.PHONY : lk1054_camera_check/fast
+
+#=============================================================================
 # Target rules for targets named rosgraph_msgs_generate_messages_cpp
 
 # Build rule for target.
@@ -683,6 +696,7 @@ help:
 	@echo "... rosgraph_msgs_generate_messages_lisp"
 	@echo "... rosgraph_msgs_generate_messages_nodejs"
 	@echo "... lk1054_subscriber"
+	@echo "... lk1054_camera_check"
 	@echo "... rosgraph_msgs_generate_messages_cpp"
 .PHONY : help
 

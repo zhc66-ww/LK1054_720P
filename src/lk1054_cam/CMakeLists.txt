@@ -213,3 +213,6 @@ target_link_libraries(lk1054_camera ${catkin_LIBRARIES} ${OpenCV_LIBS})
 
 add_executable(lk1054_subscriber src/lk1054_subscriber.cpp)
 target_link_libraries(lk1054_subscriber ${catkin_LIBRARIES} ${OpenCV_LIBS})
+
+add_executable(lk1054_camera_check src/lk1054_camera_check.cpp)
+target_link_libraries(lk1054_camera_check ${catkin_LIBRARIES} ${OpenCV_LIBS})

@@ -156,7 +156,7 @@ foreach(library ${libraries})
     set(lib_path "")
     set(lib "${library}-NOTFOUND")
     # since the path where the library is found is returned we have to iterate over the paths manually
-    foreach(path /home/zhc/LK1054_720P/devel/lib;/opt/ros/noetic/lib)
+    foreach(path /home/zhc/LK1054_720P/devel/lib;/home/zhc/map_ros/devel/lib;/home/zhc/third_party/voxfield_ws/devel/lib;/home/zhc/gazebo/devel/lib;/home/zhc/catkin_ws/devel/lib;/opt/ros/noetic/lib)
       find_library(lib ${library}
         PATHS ${path}
         NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH)

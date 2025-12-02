@@ -90,6 +90,17 @@ list_install_components/fast: list_install_components
 
 .PHONY : list_install_components/fast
 
+# Special rule for the target edit_cache
+edit_cache:
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Running CMake cache editor..."
+	/usr/bin/cmake-gui -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
+.PHONY : edit_cache
+
+# Special rule for the target edit_cache
+edit_cache/fast: edit_cache
+
+.PHONY : edit_cache/fast
+
 # Special rule for the target rebuild_cache
 rebuild_cache:
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Running CMake to regenerate build system..."
@@ -123,17 +134,6 @@ test:
 test/fast: test
 
 .PHONY : test/fast
-
-# Special rule for the target edit_cache
-edit_cache:
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Running CMake cache editor..."
-	/usr/bin/cmake-gui -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
-.PHONY : edit_cache
-
-# Special rule for the target edit_cache
-edit_cache/fast: edit_cache
-
-.PHONY : edit_cache/fast
 
 # The main all target
 all: cmake_check_build_system
@@ -558,6 +558,21 @@ lk1054_subscriber/fast:
 .PHONY : lk1054_subscriber/fast
 
 # Convenience name for target.
+lk1054_cam/CMakeFiles/lk1054_camera_check.dir/rule:
+	cd /home/zhc/LK1054_720P/build && $(MAKE) -f CMakeFiles/Makefile2 lk1054_cam/CMakeFiles/lk1054_camera_check.dir/rule
+.PHONY : lk1054_cam/CMakeFiles/lk1054_camera_check.dir/rule
+
+# Convenience name for target.
+lk1054_camera_check: lk1054_cam/CMakeFiles/lk1054_camera_check.dir/rule
+
+.PHONY : lk1054_camera_check
+
+# fast build rule for target.
+lk1054_camera_check/fast:
+	cd /home/zhc/LK1054_720P/build && $(MAKE) -f lk1054_cam/CMakeFiles/lk1054_camera_check.dir/build.make lk1054_cam/CMakeFiles/lk1054_camera_check.dir/build
+.PHONY : lk1054_camera_check/fast
+
+# Convenience name for target.
 lk1054_cam/CMakeFiles/rosgraph_msgs_generate_messages_cpp.dir/rule:
 	cd /home/zhc/LK1054_720P/build && $(MAKE) -f CMakeFiles/Makefile2 lk1054_cam/CMakeFiles/rosgraph_msgs_generate_messages_cpp.dir/rule
 .PHONY : lk1054_cam/CMakeFiles/rosgraph_msgs_generate_messages_cpp.dir/rule
@@ -599,6 +614,33 @@ src/lk1054_camera.cpp.s:
 	cd /home/zhc/LK1054_720P/build && $(MAKE) -f lk1054_cam/CMakeFiles/lk1054_camera.dir/build.make lk1054_cam/CMakeFiles/lk1054_camera.dir/src/lk1054_camera.cpp.s
 .PHONY : src/lk1054_camera.cpp.s
 
+src/lk1054_camera_check.o: src/lk1054_camera_check.cpp.o
+
+.PHONY : src/lk1054_camera_check.o
+
+# target to build an object file
+src/lk1054_camera_check.cpp.o:
+	cd /home/zhc/LK1054_720P/build && $(MAKE) -f lk1054_cam/CMakeFiles/lk1054_camera_check.dir/build.make lk1054_cam/CMakeFiles/lk1054_camera_check.dir/src/lk1054_camera_check.cpp.o
+.PHONY : src/lk1054_camera_check.cpp.o
+
+src/lk1054_camera_check.i: src/lk1054_camera_check.cpp.i
+
+.PHONY : src/lk1054_camera_check.i
+
+# target to preprocess a source file
+src/lk1054_camera_check.cpp.i:
+	cd /home/zhc/LK1054_720P/build && $(MAKE) -f lk1054_cam/CMakeFiles/lk1054_camera_check.dir/build.make lk1054_cam/CMakeFiles/lk1054_camera_check.dir/src/lk1054_camera_check.cpp.i
+.PHONY : src/lk1054_camera_check.cpp.i
+
+src/lk1054_camera_check.s: src/lk1054_camera_check.cpp.s
+
+.PHONY : src/lk1054_camera_check.s
+
+# target to generate assembly for a file
+src/lk1054_camera_check.cpp.s:
+	cd /home/zhc/LK1054_720P/build && $(MAKE) -f lk1054_cam/CMakeFiles/lk1054_camera_check.dir/build.make lk1054_cam/CMakeFiles/lk1054_camera_check.dir/src/lk1054_camera_check.cpp.s
+.PHONY : src/lk1054_camera_check.cpp.s
+
 src/lk1054_subscriber.o: src/lk1054_subscriber.cpp.o
 
 .PHONY : src/lk1054_subscriber.o
@@ -635,6 +677,7 @@ help:
 	@echo "... install/strip"
 	@echo "... install"
 	@echo "... list_install_components"
+	@echo "... edit_cache"
 	@echo "... std_msgs_generate_messages_cpp"
 	@echo "... geometry_msgs_generate_messages_nodejs"
 	@echo "... geometry_msgs_generate_messages_cpp"
@@ -663,12 +706,15 @@ help:
 	@echo "... rosgraph_msgs_generate_messages_lisp"
 	@echo "... rosgraph_msgs_generate_messages_nodejs"
 	@echo "... lk1054_subscriber"
+	@echo "... lk1054_camera_check"
 	@echo "... rosgraph_msgs_generate_messages_cpp"
 	@echo "... test"
-	@echo "... edit_cache"
 	@echo "... src/lk1054_camera.o"
 	@echo "... src/lk1054_camera.i"
 	@echo "... src/lk1054_camera.s"
+	@echo "... src/lk1054_camera_check.o"
+	@echo "... src/lk1054_camera_check.i"
+	@echo "... src/lk1054_camera_check.s"
 	@echo "... src/lk1054_subscriber.o"
 	@echo "... src/lk1054_subscriber.i"
 	@echo "... src/lk1054_subscriber.s"
